@@ -1,0 +1,5 @@
+TASK: Rewrite current_model according to corrections and review feedback.
+Return {"action":"revise","model":MODEL}, or {"action":"stop"} if no change is needed.
+MODEL contains events:[{id,label,roles:[]}], constraints:[{type,sourceId,targetId}],
+and marking:{executed:[],included:[],pending:[]} (or null when unknown).
+Use a complete replacement model. Preserve existing event IDs and already confirmed facts.

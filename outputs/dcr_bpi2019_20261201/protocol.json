@@ -1,0 +1,680 @@
+{
+  "source": "https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1",
+  "download_url": "https://data.4tu.nl/file/35ed7122-966a-484e-a0e1-749b64e3366d/864493d1-3a58-47f6-ad6f-27f95f995828",
+  "official_rules": "https://icpmconference.org/2019/icpm-2019/contests-challenges/bpi-challenge-2019/",
+  "seed": "bpi2019-gr-iv-20261201-v1",
+  "sample_size_per_group": 250,
+  "state_bound": 1000,
+  "model": "deepseek-flash",
+  "source_hashes": {
+    "__init__.py": "c5e1f6dee78ad46135273c3806c9b2edae5d3ef3bb648b54f8ae93bcd0e8915c",
+    "__main__.py": "ae605efeaad99508ec9b537d3a3d1d5dec350bacb87f0576954bf516be88bf19",
+    "agent_ablation.py": "984813695614f57a834128ab321c4d04ed4ab4bdbb049776368ec559fd4751f3",
+    "agent_ablation_retry.py": "2f54063825f525bd19fc1d5474a32b335d212d6aea63c027dffede071096d5b6",
+    "agent_cases.py": "c6026b9a048497867cd2d38d8ead90eb09a05069f470c1ceec547bdf4b52c706",
+    "agent_comparison.py": "c3ef776ae308d5c93ace96e905a5fbe9059d878eeb88941e75bbbc97fcd021d7",
+    "agent_experiment.py": "1a8c97b7251f0459d261abcc5f32c8d33088db4f20e022fa6eec8e1bbc873ccc",
+    "agent_grounded_experiment.py": "941ed7bb9b3135f20288955f34b319dc744f8075cd4bf5115bec2011ec47f740",
+    "agent_real_case.py": "2c75fb17d48b6c63981e3f44a61a934ffc52a92e5356bf14123fec7f4b1da5fc",
+    "agent_real_current.py": "76da9bff193ad8b087b8cdc3d9706c1f3d172524483bb7955c28d4bdf71fb98b",
+    "agent_real_current_retry.py": "8595110e7ab71f44a176b233d9ee3a84ce6960c5d5313df9eadb640c896bf931",
+    "agent_real_repeated.py": "f9a372877a22f341f774519a257a1e3b1073eec2da073821187ebac9d28ad2e3",
+    "agent_real_rescore.py": "107d259d698b4ddbc4acc2e703dacb9f4fe4d9a36698993d1dd008cd53a4b012",
+    "agent_real_retry.py": "280b4724548c1f88f913a15a2be1d2109a877988cb18cfcca982589ccde1cd59",
+    "agent_rescore.py": "1987e6b2d5b2119e67f855e71749f229212754d9bca432b85ac24c88f9be42a6",
+    "agent_workflow.py": "1aefb1156de11f195b91eb41e16d1e5724fa5e1310703f40807c0a30eb4542c1",
+    "ambiguous_study.py": "bc9df37c73b4d8be14af33a4f21460f0c77dbafe545121f1aaf91ee67161d45b",
+    "ambiguous_study_cases.py": "e463f8b6f02e9984fe09e165cf73422bfc9dd85eb0e0abe77352c4bede18b125",
+    "audit.py": "1cbc05ecb13b849515cbd09f73ec86803e30b794edb88907e1a8930e3115da6d",
+    "authorization_experiment.py": "50b4f099d1168c96e38b3c951dd0434efea7bb49bbf13589b5e913aef2c6e5f3",
+    "behavior_diagnostics.py": "fc56d953a935c6de000239c89e96b3fe214a78e196a7cc8c8fc2efde8c4e4814",
+    "clarification.py": "17818e490016978fb1b92c0c4eb1c0b1b5fdfc6368ac4fbca9374fa67e85d018",
+    "clarification_cases.py": "43e455772646c1e5f67600264b60962d10cdfed19fc4a7280a7cd8add78d9d09",
+    "clarification_experiment.py": "a9686ab1de2c89420565d2d35bd4a58bd0af97eadb2fc6a570abe267017090df",
+    "curated_000_046.py": "b424bdeeaed377edaa7bac0ceb48fe1199b8124b4a7bb1cb1939dbb4358b09c5",
+    "curated_experiment.py": "430838027dcf9998eaeca4534e7a371c2c2b19ed408151747f1bf674e720039e",
+    "curated_retry.py": "9466d82a34164962783b2a3c4a86fef802ef2d1af9d622858fa5ba6b4c215f9c",
+    "dataset.py": "90e1989caa73d089e52ab63f7f8a1b64f86115f82dce833a0342dd87a762eee2",
+    "deepseek.py": "eb4212869570de7f38e985529e760b671d29c7b0687273a12d2d156a174dabd4",
+    "engine.py": "f8af1cb505bdf290da549b1e5cf297ccd217cc6854eb818d60f177b3ecdac86a",
+    "evaluation.py": "9408ce5ad91beb859f82ee1d11e96c12dea2cca92ba97cef27911c15c9fd682b",
+    "export_novel_question_audit.py": "c28cb4e6eb7e39f2afb41eb00bf5527e15ef41332e6aa823ad91e1a142022b34",
+    "fair_access_probe.py": "1fa006a92da4acfe92d086f35ea3e3754327df683c984fee5104c4efa647d3d8",
+    "first40_probe.py": "6774cacbc3e5bc204d9919b20bed82656ef2ffa014de137d95b669e0d9da32c2",
+    "heldout_047_061.py": "ac1ce06e6ce8cee8c1ca748dbf6b69aa873efe5e7652e341d87de7f705f4773d",
+    "intent_audit.py": "981137f2024992d7ddc749d7561bd67acc11a217b7bbe150a869073db2d0fc8a",
+    "intent_reasoning.py": "b7550a920f7438a2005724d5ab9d7516adf165ac7facc43d23593d412f9e0965",
+    "interactive_cases.py": "8ee8314b3c6f423493c5429170bf08def23c704e0e6eb45f2b66d37638214fb5",
+    "interactive_experiment.py": "c294227026fb7b1aa97a56a8b3a678c20f4426991e78c8c67126a46a454e0a31",
+    "interactive_retry.py": "e5af25ebd9b21fbc51692e6a607363f98835e824109d0a48e989657902c5bffe",
+    "library_056_agent_probe.py": "d681967a7ed8b541fef61acc8ac82e8aa93d59e7096b8717bbdf5c93e79aef0e",
+    "library_056_refinement_probe.py": "9d56170301ede9a22c017fe44b8eb271a9a0da104e4ebbb7d50642b82717f0b8",
+    "model.py": "ec3812d188acd2491e0b4171fe89b1b99995ae2e394572bc2bcd6d20ea7250e1",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py": "80eb0a1948230c832f17bf99f31a8729d54044d80469cfe0fecace69e7ab66a6",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\__init__.py": "0bc04e8561199ae81da51e7f45fdf271fd2d6025c3bda411d622d59f54ee3429",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\common.py": "cbbc59947402ff878a121a6d95034e8b04016486154502beb9f9b84c4b2d8db8",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\common_test.py": "d9831158cb9393a3d3b8d626731298e883602fffaaf2394ee6db658d01b92c70",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\easy_xml.py": "4604946abac2a8cb6dd24ad2f35c0644f6c0f2342967ce916ab3091fd41477ad",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\easy_xml_test.py": "d4ca2f5b01ab57596bcee58881a75759f00cd978c413cb7d814c174f22d91229",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\flock_tool.py": "36a3f8725c44fbaa555d57c39c3896d170283e164c53ff3ebe59cb43db393c1a",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\generator\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\generator\\analyzer.py": "8acc9c46eb01b763453bf72174243e451df1e6f992c634b0bdac4d44d68a9d3e",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\generator\\android.py": "fc3591b7740e964bccaf7b7e54d5b08652030c6b503d95b661c3edb29fb7f995",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\generator\\cmake.py": "3a2b1c63330afa01368b38e08340eac30850110e75959da07a823c185d22a792",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\generator\\compile_commands_json.py": "4b4be68b5e9c8d2392ad81ff7ec3d16204876cf6e553c83e003a37b307c19a5f",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\generator\\dump_dependency_json.py": "be29b3c4cccaed8a29f78f933f0d864e95e5223010f70b7d9593e4a756ae5a55",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\generator\\eclipse.py": "309aaac9b59683cbfaa72f4d5906c9d9da88cc50a55164c043a240adfd53129d",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\generator\\gypd.py": "327da16f225f0b25ad0468b3b1e5cad5e5b5f7943adae943345647796835a2ca",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\generator\\gypsh.py": "712cd6f9d744c7680250f20e8fd6b87d74408264f3dafd5e0b28e9fc084f6938",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\generator\\make.py": "0ce6c09023c2cf4fa48f2c5d17d0f6c96ff6debc44df5d8477bbee6eb33dc0ca",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\generator\\msvs.py": "adade980df0828897a83917f982545042480471eeee18c4851e64f5ef997cbb6",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\generator\\msvs_test.py": "fff6c3e2608ad9d70dc3a8d73d55546bdefb6a9c01af3feeed608b03adc20f95",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\generator\\ninja.py": "a812b9dab9168bebd93ce45a7175466a749e4824d5f894aaee886b326dbc3a61",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\generator\\ninja_test.py": "021d757e992e6ae651fe2dcc77019ed6dde7d0ccfdbd983402beea7398e95208",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\generator\\xcode.py": "bcdb30428678fff56b512e598fa949485d4451d2c9797af9adda2188ae269947",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\generator\\xcode_test.py": "000187305f0f180a71e6540de9e5665bf6fbf4f082148674b4b2a69aa55b644e",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\input.py": "4030bc4af92103bd4fa31412185e0a647871042a5f0b0705f30e9499f33f20c9",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\input_test.py": "9c2bfb6b356f492faf17d12e8b5d6abbf4554f6bcf1befc4ae3fa852681aceab",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\mac_tool.py": "4a5c954b90a64b9da94e4988992ed90b0adbfef08dc97298b39afd786e7bb3f6",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\msvs_emulation.py": "dcedafe9e280dd6de3ddc11632a5e690fcac3c68f9020a203a60c3dd4c7970ca",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\MSVSNew.py": "30ab60341a68288aff8c8f8ae82709d55c631a3041b16a621cf677b7acbd99c1",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\MSVSProject.py": "c7e611ab14306def936c6dc47304b0f44d053c1e1f701081edff16659108313a",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\MSVSSettings.py": "13c9006c1af1bf40389eadbb1f303221544a37bcb4615be8e3d227856c40280c",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\MSVSSettings_test.py": "8c30d346ac54fb1d2a5f15a2f91be068336f490e1e5b648de7a5dba9eaade742",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\MSVSToolFile.py": "bddfddd604777a0f1b9e3fa344b8bef2a90a18fd1ed14e6b9e7142ab4785b995",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\MSVSUserFile.py": "97bb28014bc84494b9e0397481c9749c94f0c04f73a03a632b2cace4d0f38b29",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\MSVSUtil.py": "c9e2bd297d2ea44b32e6b6d7697c1aeb0709ef3728dc06b8e3d29f8e3844f1fb",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\MSVSVersion.py": "7e3cebf3372de53182cf59c23978d6aac33f9c06b52e1338170f684804020019",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\ninja_syntax.py": "ccc1e407c9743bba1192e605a1a37d768b676c04c11d9804ad0cedc04fd6eb8f",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\simple_copy.py": "ba81d910a604bc32b3b26a05a79a3d413bb9b1e6ac6adcaefc17b5d8c3d43ce1",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\win_tool.py": "601401e4e26c3f6211943b4062f9e72dbe8b21870c8b8e0ecdc66ac4152a7c27",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\xcode_emulation.py": "153b5cdec70c1875efbfb391df371d9650e55effaf572fc500dba14289f7cf01",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\xcode_emulation_test.py": "784a6188ed50125e6a74d72e5b57bba2076d0d5693c523776542a5530091cab7",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\xcode_ninja.py": "e2a5068a09bb4b832fe29532d9b2519be768898fbd89f72390a9c30e1020f527",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\xcodeproj_file.py": "2c00554661b8b6677644ae64117f0dbed21fe0c0873c3da778ea63e2ee1976c5",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\gyp\\xml_fix.py": "f688dfce0efe63cc5c28ddd7d85a5fb9d3ecb14840ac7925f1f814d04164ca52",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\packaging\\__init__.py": "2a00427c7cfdbe084df43b72682531c9ec1f7b956b8d50ed89ab40d66e8287b4",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\packaging\\_elffile.py": "e0cd8d28e5072aa90b5e2bc1009a7ff7d88846e1ccd500163965612520872e7b",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\packaging\\_manylinux.py": "46aea9a570311fc5c5b4d7fab42f81fb548abaf08e0cf06f702a12ba532d6ed9",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\packaging\\_musllinux.py": "92098118b1726e9cbceb4f7e293bf39addb30a108f598be1a790563f8257edd1",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\packaging\\_parser.py": "e4384aff3609138538cb34a4804053e05eed4f6c59e8f931e204912b2bd79de4",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\packaging\\_structures.py": "ab77953666d62461bf4b40e2b7f4b7028f2a42acffe4f6135c500a0597b9cabe",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\packaging\\_tokenizer.py": "6a50ad6f05e138502614667a050fb0093485a11009db3fb2b087fbfff31327f9",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\packaging\\markers.py": "72c7d49e0186aa124fd8c46e32caeb048c0360f1e7bf5515b4b8d26c2f467c33",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\packaging\\metadata.py": "90ac1cfb7819d967cddc11866e9d6733838a05c8744f8591a2270002be4e02bb",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\packaging\\requirements.py": "c2cc06e265c74a013dc38363367952be02c6a3ac98bdf1d51059d686e1265f18",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\packaging\\specifiers.py": "7e6392c8cebfd4ab851cb5d0b117c883a2a2a806b937244f797bb1ca8a0f2f90",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\packaging\\tags.py": "643bc6a797f1f60b432ac1ad516feadb700c213accf1efc2dd8fd048c499f96b",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\packaging\\utils.py": "5e07663f7cb1f7ec101058ceecebcc8fd46311fe49951e4714547af6fed243d1",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\pylib\\packaging\\version.py": "5e34412cd2b5ed430380b78ff141e7ab0898dd37528b4df1150511b5e736d750",
+    "node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\test_gyp.py": "c47a7aade761cd8092d6169ac3c478ce45e2efa13bd3e8406bba715ede229264",
+    "novel_thirty_cases.py": "bd3b3baae66d695bc83a4aec30942ff1b34a385766bf24e7351987778270dd3d",
+    "novel_thirty_experiment.py": "1807ee9cda0151a23a30ec980fd624b85eacba8bd66f409ba66ba88a0106e9e2",
+    "protocol.py": "58bccea35f6fbefac91e557fc52fbc4f7e796ef4fdd65d5c563360371dd2cd26",
+    "providers.py": "2069688f99d62e8e9572820aaa1a84999344f7c041ed5c54601c483a7416ddf9",
+    "reasoning_ablation.py": "a614b2c27d903d9944799aff418da40b27750d69b01eb535b3def5acb1c5dfb0",
+    "refinement.py": "45ba88220c5d5c445bc23a454de80113aaa5ae8fa8c21d858915e3d45c86cbd5",
+    "runner.py": "863cf9d34a5be3c76364c6166416b24b3db059cb4d0193a2f91d8d9455d9103e",
+    "score_blind_questions.py": "b1fc30773f2d25569dd1ab7518116641f66c3e1de402d58360f36e93abaf4e9c",
+    "score_conflict_authorization.py": "55501e1c22f9be0334b989de1c85b47d72524aa30667beac3a95d50065215c48",
+    "simulated_review_cases.py": "1a562e074198ce7ce2337544ef5c1cb6a4705ebdde5b2645c3e6220c91c7577d",
+    "simulated_review_experiment.py": "40b94ae7f00f82ddafcc673655ac2943572951ba37fb69343450d7fab9cac1dc",
+    "sixty_probe.py": "fb4ef9b5823af42ab200bec3887a01a891b25961f9614508cf65b55e0787a98c",
+    "tests\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests\\test_agent_ablation.py": "634f825e6970e3e5c5afaae9d69478e34237c448a8121bf9db5aa7cfc47d0abf",
+    "tests\\test_agent_comparison.py": "cda27df1ca6681899cf30e4c63b6d9148c7034ae167fc764e9cf67815b12579f",
+    "tests\\test_agent_grounded.py": "3dfc385dece789d0dc9e618cb332d5f47f12d0bda588aebd253eb6ecf669b3ae",
+    "tests\\test_agent_real_case.py": "61b0c52f1fc82a449ece5ebe7410c89454de7d07894f027fb75d0f0846fb09ee",
+    "tests\\test_agent_real_current.py": "379a920f251d2dc651d268d0ec0d30292a16b5d8e1dcf7001b7d9b2118acd4f8",
+    "tests\\test_agent_real_repeated.py": "4ac57c5e2d50ecf6766d6e0c747c6739217d9867d3172405512b39d19be42b64",
+    "tests\\test_agent_real_rescore.py": "011c0df0571a3c22fbae47d89fb34e74890024352fcd9040c0c1f3fe69df247f",
+    "tests\\test_agent_workflow.py": "28d55162663e842c897206ab534f483b2d375bba6b307f93708e5a225f934e42",
+    "tests\\test_ambiguous_study.py": "6fd604fddbd0bbddfc13d56b580416152716f7496e813a4f47e85dd5db2c9a28",
+    "tests\\test_authorization_experiment.py": "73bd087389cf40d9bb65e42d1be4150dfdb3a960c5213cad0dcbfcf49f67b84c",
+    "tests\\test_behavior_diagnostics.py": "7b3f5b008e9ed0c6121d6fd311fed8fc0d3db4b21a86d4f48459b38077007c3b",
+    "tests\\test_clarification.py": "d56693939b33a493df1de29dd6ce654f6d408d3ac658bad5d1dcc4b0185999c6",
+    "tests\\test_core.py": "01da90f64b56948acd2fa8f4315cceca2526e3e072eeb6b6d8973aa320aae191",
+    "tests\\test_curated_000_046.py": "77039b57b93336e726924736bf5bad60fd2692344b0f40d4715d9f81f9fc3ae3",
+    "tests\\test_curated_experiment.py": "d1d5b31e837f57deddb558fc263ca0904888fd697c0bded3ef4bab44b147ab79",
+    "tests\\test_dataset_integration.py": "f92c6c56962c52eb3a70a79ede0fbc7c49d7783d59dd6b2209286359e22527f4",
+    "tests\\test_deepseek.py": "57ae1b19af1a7526b1d9f34b6159ffb3452c7207a444c44841787771a3a41054",
+    "tests\\test_first40_probe.py": "4df04ac353623ae272eddb26ce25c92b1308ab3e7a68c58a4f17f508b03da175",
+    "tests\\test_heldout_047_061.py": "09c28c0ac8e55fdf1bea0ef9e6254aaa511e66116857ffb2803e827146817cba",
+    "tests\\test_intent_reasoning.py": "ddd74e9d1a8866a6b4c42437e6bb604fbc611ad32cd076d2419d9527bfb5ae58",
+    "tests\\test_interactive_experiment.py": "955d32c2086ff39f4ed29f0e3ec7c93b27f9dbc4141963c8ae6915e28a288000",
+    "tests\\test_library_056_agent_probe.py": "53322640813a3730ca509f733c9d65afb96ae96bdc3999f2519bc21c03d70e3a",
+    "tests\\test_library_056_refinement_probe.py": "4e8b8683abae8e0d5f0d886c7c27c23543613660f4ad15bd907bbaf4db72f92b",
+    "tests\\test_novel_thirty.py": "c3d31ba79d4cf5dfde1b7c343d7850fa3b37454255a6225b6093532eeb98d3f3",
+    "tests\\test_permanent_exclusions.py": "739f5bcb3cd8e463d4db69303f6a18a0927bf09b992a03e1ab2a202685bc7f80",
+    "tests\\test_protocol.py": "a6547fbc3273fa2dd5d84173ecd63153522761d71f1d2f396f799cd53aa9774e",
+    "tests\\test_runner.py": "02abe0a9b83f8813b579a63e80985a87f2010a162886ce1b77ca97a2a8d0e99c",
+    "tests\\test_score_blind_questions.py": "6eeb50b0c064d7ff1c5d6e9d9a9b2cf91c46efa0621b5fd71ddf6ce18d47a8f7",
+    "tests\\test_score_conflict_authorization.py": "63747848b8f14baed5682ecbbdb268725a448fb8305b2026d44d1bd9540e825a",
+    "tests\\test_simulated_review_cases.py": "7d436702878acdee42041a0935a45a140d6bc5365bc45ee2aa67d60a565deeda",
+    "tests\\test_sixty_probe.py": "1f7683faa9612063718eca782fe325567523bb6e9812d1759be30d8e6fd01e07",
+    "tests\\test_three_arm_prompt_experiment.py": "35fa5da0910ee06afeb89da00f6e18a9b6e5b957353ef65d40aa2709a8333c3a",
+    "tests\\test_two_arm_intent_study.py": "4997bd0ec1bd20d84e890869991fcc08f1433ea527c5cbe39831b00b7bdea819",
+    "tests\\test_user_037_return_experiment.py": "975ffdda63dad315e33d5c60fe454557b6864cd4ebd2b6a03e773efa07192ca7",
+    "tests\\test_user_medication_case.py": "eb48f6387935ad151e90a33f6f81eb57fcd60548c6b5ed350f17dbb89cee0e48",
+    "tests\\test_verification_feedback_study.py": "16e74cbfb9a8106c297a5f6c50dc017214fa0551082c38a5ca45931c6e091182",
+    "three_arm_prompt_experiment.py": "73da6b6fdb5b73809421025970350b28ceda7a2ac92044153a124f3830693873",
+    "two_arm_intent_study.py": "ed9db17aca670c9eaa858b646009b266fe06bbd30544a47528b4c015a2eb833b",
+    "user_037_return_experiment.py": "a8ac109409c06fca11138bc41c7fe3d026b7644ed589a3cba4feecd0e173eb50",
+    "user_medication_case.py": "81bf4969f95e68c30fe1a9ae7d1a4f14f330125c5fd30230c7c662f9ff0546a2",
+    "user_medication_experiment.py": "e04ac692e26b1501d3149b4980ee8a2e5e4dcae90a97041bde694088898a3808",
+    "verification_feedback_study.py": "1082e1a20d307f47aa9524b95df2af6fd2e6268ce63337db7a48bcb49774a1ae"
+  },
+  "prompt_hashes": {
+    "agent_direct.txt": "48977b3a59763e6f3923cba75ca4532543d7d6d72c43a77ab89029e783995273",
+    "agent_edit.txt": "12400a92b0f2c36d41b8523a396e547d6c10a1111f1998b8412588efa77003c0",
+    "agent_intent.txt": "c7fabc1a0bdcfe96a8495c18e2fdaf77182d169d26f23ec636d305c1479e0979",
+    "agent_question_review.txt": "43e63862474f7422bc6590ff9c649937b4e00146dfc35222a43ae90611392b5a",
+    "agent_review.txt": "7f02f8976174c9545b65948b147f85c48656d76f37149a77047196bd96a701d2",
+    "agent_single_interactive.txt": "4046e61d1da3dbe3085b166e084d9c614e5b4288c1b4690f9c4724e4443de0ad",
+    "direct_prompt_graph.txt": "cfb95b1fae5daf56ce098ed4dda6064802ef824de7e5e34c05129cb8cb5da550",
+    "intent_decision_record.txt": "92dcb21425539a5f3e8720ce5af6df5e04a58edece4a4dea50a3793c06055cda",
+    "local_edit.txt": "a966b859af0aee3094f9ad5012f3f54b43930135d932ad86886a1d7fb9433336",
+    "modeling.txt": "39ae53b254896d5c3b9c33975d87a2122f8096b7b6ea90eedfdc4e1b917fe875",
+    "rewrite.txt": "20b23ec0efbadfac7fbca81ca0506375a01ed69f3f7fa0364defb3a980873126",
+    "semantics.txt": "de19501c7e1f12af463af201ee2eca08ca0b6816c95f33783b7b9f59a92cace4"
+  },
+  "sample_filter": "Both category flags agree, exactly one G/I/C, no relevant reversals, distinct UTC timestamps",
+  "cases": {
+    "strict": {
+      "model": {
+        "title": "Three-way invoice matching",
+        "events": [
+          {
+            "id": "G",
+            "label": "Record Goods Receipt",
+            "roles": [],
+            "parent": null,
+            "kind": ""
+          },
+          {
+            "id": "I",
+            "label": "Record Invoice Receipt",
+            "roles": [],
+            "parent": null,
+            "kind": ""
+          },
+          {
+            "id": "C",
+            "label": "Clear Invoice",
+            "roles": [],
+            "parent": null,
+            "kind": ""
+          }
+        ],
+        "constraints": [
+          {
+            "type": "condition",
+            "sourceId": "G",
+            "targetId": "C",
+            "guard": "",
+            "time": "",
+            "valueExpressionId": ""
+          },
+          {
+            "type": "condition",
+            "sourceId": "I",
+            "targetId": "C",
+            "guard": "",
+            "time": "",
+            "valueExpressionId": ""
+          },
+          {
+            "type": "exclude",
+            "sourceId": "G",
+            "targetId": "G",
+            "guard": "",
+            "time": "",
+            "valueExpressionId": ""
+          },
+          {
+            "type": "exclude",
+            "sourceId": "I",
+            "targetId": "I",
+            "guard": "",
+            "time": "",
+            "valueExpressionId": ""
+          },
+          {
+            "type": "exclude",
+            "sourceId": "C",
+            "targetId": "C",
+            "guard": "",
+            "time": "",
+            "valueExpressionId": ""
+          },
+          {
+            "type": "condition",
+            "sourceId": "G",
+            "targetId": "I",
+            "guard": "",
+            "time": "",
+            "valueExpressionId": ""
+          }
+        ],
+        "marking": {
+          "executed": [],
+          "included": [
+            "C",
+            "G",
+            "I"
+          ],
+          "pending": []
+        },
+        "unsupported": [],
+        "expressions": []
+      },
+      "requirement": "Configure the GR-based three-way verification process so the invoice receipt can only be recorded after goods receipt. Keep the existing clearing checks and one execution per activity.",
+      "selected_events": [
+        "G",
+        "I",
+        "C"
+      ],
+      "confirmed_facts": [
+        "The process owner confirms this deployment policy for the selected procurement category."
+      ],
+      "protected_relations": [
+        {
+          "type": "condition",
+          "sourceId": "G",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "condition",
+          "sourceId": "I",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "exclude",
+          "sourceId": "G",
+          "targetId": "G",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "exclude",
+          "sourceId": "I",
+          "targetId": "I",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "exclude",
+          "sourceId": "C",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "condition",
+          "sourceId": "G",
+          "targetId": "I",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "preserved_scenarios": [
+        {
+          "id": "cannot_clear_without_registered_invoice",
+          "trace": [
+            "G",
+            "C"
+          ],
+          "executable": false,
+          "blocked_index": 1
+        }
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "record_before_receipt",
+          "trace": [
+            "I"
+          ],
+          "executable": false
+        }
+      ]
+    },
+    "flexible": {
+      "model": {
+        "title": "Three-way invoice matching",
+        "events": [
+          {
+            "id": "G",
+            "label": "Record Goods Receipt",
+            "roles": [],
+            "parent": null,
+            "kind": ""
+          },
+          {
+            "id": "I",
+            "label": "Record Invoice Receipt",
+            "roles": [],
+            "parent": null,
+            "kind": ""
+          },
+          {
+            "id": "C",
+            "label": "Clear Invoice",
+            "roles": [],
+            "parent": null,
+            "kind": ""
+          }
+        ],
+        "constraints": [
+          {
+            "type": "condition",
+            "sourceId": "G",
+            "targetId": "C",
+            "guard": "",
+            "time": "",
+            "valueExpressionId": ""
+          },
+          {
+            "type": "condition",
+            "sourceId": "I",
+            "targetId": "C",
+            "guard": "",
+            "time": "",
+            "valueExpressionId": ""
+          },
+          {
+            "type": "exclude",
+            "sourceId": "G",
+            "targetId": "G",
+            "guard": "",
+            "time": "",
+            "valueExpressionId": ""
+          },
+          {
+            "type": "exclude",
+            "sourceId": "I",
+            "targetId": "I",
+            "guard": "",
+            "time": "",
+            "valueExpressionId": ""
+          },
+          {
+            "type": "exclude",
+            "sourceId": "C",
+            "targetId": "C",
+            "guard": "",
+            "time": "",
+            "valueExpressionId": ""
+          },
+          {
+            "type": "condition",
+            "sourceId": "G",
+            "targetId": "I",
+            "guard": "",
+            "time": "",
+            "valueExpressionId": ""
+          }
+        ],
+        "marking": {
+          "executed": [],
+          "included": [
+            "C",
+            "G",
+            "I"
+          ],
+          "pending": []
+        },
+        "unsupported": [],
+        "expressions": []
+      },
+      "requirement": "Configure the non-GR-based three-way process. Finance may record an invoice receipt either before or after goods receipt. Invoice clearing must still wait for both goods receipt and invoice receipt. Keep one execution per activity.",
+      "selected_events": [
+        "G",
+        "I",
+        "C"
+      ],
+      "confirmed_facts": [
+        "The process owner confirms this deployment policy for the selected procurement category."
+      ],
+      "protected_relations": [
+        {
+          "type": "condition",
+          "sourceId": "G",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "condition",
+          "sourceId": "I",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "exclude",
+          "sourceId": "G",
+          "targetId": "G",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "exclude",
+          "sourceId": "I",
+          "targetId": "I",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "exclude",
+          "sourceId": "C",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "preserved_scenarios": [
+        {
+          "id": "cannot_clear_without_registered_invoice",
+          "trace": [
+            "G",
+            "C"
+          ],
+          "executable": false,
+          "blocked_index": 1
+        }
+      ],
+      "acceptance_scenarios": [
+        {
+          "id": "record_before_receipt",
+          "trace": [
+            "I"
+          ],
+          "executable": true
+        }
+      ]
+    }
+  },
+  "reference_models": {
+    "strict": {
+      "title": "Three-way invoice matching",
+      "events": [
+        {
+          "id": "G",
+          "label": "Record Goods Receipt",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "I",
+          "label": "Record Invoice Receipt",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "C",
+          "label": "Clear Invoice",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "G",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "condition",
+          "sourceId": "I",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "exclude",
+          "sourceId": "G",
+          "targetId": "G",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "exclude",
+          "sourceId": "I",
+          "targetId": "I",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "exclude",
+          "sourceId": "C",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "condition",
+          "sourceId": "G",
+          "targetId": "I",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "C",
+          "G",
+          "I"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "flexible": {
+      "title": "Three-way invoice matching",
+      "events": [
+        {
+          "id": "G",
+          "label": "Record Goods Receipt",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "I",
+          "label": "Record Invoice Receipt",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "C",
+          "label": "Clear Invoice",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "G",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "condition",
+          "sourceId": "I",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "exclude",
+          "sourceId": "G",
+          "targetId": "G",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "exclude",
+          "sourceId": "I",
+          "targetId": "I",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "exclude",
+          "sourceId": "C",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "C",
+          "G",
+          "I"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    }
+  }
+}

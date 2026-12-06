@@ -1,0 +1,95 @@
+{
+  "status": "applied",
+  "model": {
+    "title": "Three-way invoice matching",
+    "events": [
+      {
+        "id": "G",
+        "label": "Record Goods Receipt",
+        "roles": [],
+        "parent": null,
+        "kind": ""
+      },
+      {
+        "id": "I",
+        "label": "Record Invoice Receipt",
+        "roles": [],
+        "parent": null,
+        "kind": ""
+      },
+      {
+        "id": "C",
+        "label": "Clear Invoice",
+        "roles": [],
+        "parent": null,
+        "kind": ""
+      }
+    ],
+    "constraints": [
+      {
+        "type": "condition",
+        "sourceId": "G",
+        "targetId": "C",
+        "guard": "",
+        "time": "",
+        "valueExpressionId": ""
+      },
+      {
+        "type": "condition",
+        "sourceId": "I",
+        "targetId": "C",
+        "guard": "",
+        "time": "",
+        "valueExpressionId": ""
+      },
+      {
+        "type": "exclude",
+        "sourceId": "G",
+        "targetId": "G",
+        "guard": "",
+        "time": "",
+        "valueExpressionId": ""
+      },
+      {
+        "type": "exclude",
+        "sourceId": "I",
+        "targetId": "I",
+        "guard": "",
+        "time": "",
+        "valueExpressionId": ""
+      },
+      {
+        "type": "exclude",
+        "sourceId": "C",
+        "targetId": "C",
+        "guard": "",
+        "time": "",
+        "valueExpressionId": ""
+      },
+      {
+        "type": "condition",
+        "sourceId": "G",
+        "targetId": "I",
+        "guard": "",
+        "time": "",
+        "valueExpressionId": ""
+      }
+    ],
+    "marking": {
+      "executed": [],
+      "included": [
+        "C",
+        "G",
+        "I"
+      ],
+      "pending": []
+    },
+    "unsupported": [],
+    "expressions": []
+  },
+  "usage": {
+    "calls": 3,
+    "input_tokens": 7356,
+    "output_tokens": 391
+  }
+}

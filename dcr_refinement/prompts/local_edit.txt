@@ -1,0 +1,19 @@
+TASK: Apply LOCAL EDITS to current_model using corrections and review feedback.
+Your output is an edit list, not a model. Never return a top-level "model" field.
+For changes return EXACTLY this envelope:
+{"action":"revise","patch":{"operations":[OPERATION]}}
+If no changes are needed return {"action":"stop"}.
+Supported operations (each requires a nonempty evidence string):
+1. {"op":"remove_relation","relation":{"type":"condition","sourceId":"SOURCE_ID","targetId":"TARGET_ID"},"evidence":"Reason for removing this existing edge"}
+2. {"op":"add_relation","relation":{"type":"response","sourceId":"SOURCE_ID","targetId":"TARGET_ID"},"evidence":"Confirmed requirement supporting the edge"}
+3. {"op":"update_event","id":"EVENT_ID","changes":{"roles":["User"]},"evidence":"Confirmed actor"}
+   changes may contain roles and/or label only. Do not change IDs.
+4. {"op":"set_marking","marking":{"executed":[],"included":["EVENT_ID"],"pending":[]},"evidence":"Confirmed COMPLETE initial state"}
+5. {"op":"add_event","event":{"id":"NEW_ID","label":"New activity","roles":["User"]},"evidence":"Confirmed new activity"}
+6. {"op":"remove_event","id":"EVENT_ID","evidence":"Confirmed removal"}
+To replace an edge, remove the old edge and add the new edge. All edits are applied atomically.
+Use actual IDs from current_model, never copy placeholder IDs from these examples.
+For set_marking provide all three complete sets, not only changed entries.
+Example: if the only confirmed correction is that existing event X must be followed by Y:
+{"action":"revise","patch":{"operations":[{"op":"add_relation","relation":{"type":"response","sourceId":"X","targetId":"Y"},"evidence":"Confirmed obligation after X"}]}}
+Return all required edits in this response. Include neither a replacement model nor markdown fences.

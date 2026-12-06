@@ -1,0 +1,233 @@
+{
+  "scope": "paired development study; frozen first-turn candidates reused from earlier local-edit ablation",
+  "source_ablation": "dcr_refinement/results/novel_ablation_20261110T153458Z_5c6f839c",
+  "source_manifest_sha256": "19cbd2ebf593c2075d485f053c8d9f1edfb195caeccb5c94a654becc46526d3b",
+  "methods": [
+    "submit_same_candidate",
+    "verify_then_one_feedback_repair"
+  ],
+  "candidate_count_expected": 20,
+  "public_checks": {
+    "c01": [
+      {
+        "id": "pay_without_verification",
+        "trace": [
+          "O",
+          "P"
+        ],
+        "executable": false,
+        "blocked_index": 1
+      },
+      {
+        "id": "verified_payment",
+        "trace": [
+          "O",
+          "V",
+          "P"
+        ],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "c02": [
+      {
+        "id": "edit_before_approval",
+        "trace": [
+          "E"
+        ],
+        "executable": true,
+        "accepting": true
+      },
+      {
+        "id": "edit_after_approval",
+        "trace": [
+          "D",
+          "A",
+          "E"
+        ],
+        "executable": false,
+        "blocked_index": 2
+      }
+    ],
+    "c03": [
+      {
+        "id": "alarm_stops_shipment",
+        "trace": [
+          "M",
+          "W",
+          "S"
+        ],
+        "executable": false,
+        "blocked_index": 2
+      },
+      {
+        "id": "clearance_restores_shipment",
+        "trace": [
+          "M",
+          "W",
+          "C",
+          "S"
+        ],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "c04": [
+      {
+        "id": "receipt_creates_duty",
+        "trace": [
+          "R"
+        ],
+        "executable": true,
+        "accepting": false
+      },
+      {
+        "id": "acknowledgement_fulfills_duty",
+        "trace": [
+          "R",
+          "N"
+        ],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "c05": [
+      {
+        "id": "fault_creates_duty",
+        "trace": [
+          "F"
+        ],
+        "executable": true,
+        "accepting": false
+      },
+      {
+        "id": "assessment_fulfills_duty",
+        "trace": [
+          "F",
+          "A"
+        ],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "c06": [
+      {
+        "id": "reopen_restores_correction",
+        "trace": [
+          "S",
+          "X",
+          "R",
+          "E"
+        ],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "c07": [
+      {
+        "id": "cannot_close_before_response",
+        "trace": [
+          "C"
+        ],
+        "executable": false,
+        "blocked_index": 0
+      },
+      {
+        "id": "respond_then_close",
+        "trace": [
+          "R",
+          "C"
+        ],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "c08": [
+      {
+        "id": "edit_after_sign",
+        "trace": [
+          "C",
+          "S",
+          "E"
+        ],
+        "executable": false,
+        "blocked_index": 2
+      },
+      {
+        "id": "delete_after_sign",
+        "trace": [
+          "C",
+          "S",
+          "D"
+        ],
+        "executable": false,
+        "blocked_index": 2
+      },
+      {
+        "id": "edit_before_sign",
+        "trace": [
+          "E"
+        ],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "c09": [
+      {
+        "id": "posting_creates_notice_duty",
+        "trace": [
+          "O",
+          "P"
+        ],
+        "executable": true,
+        "accepting": false
+      },
+      {
+        "id": "pending_notice_blocks_close",
+        "trace": [
+          "O",
+          "P",
+          "C"
+        ],
+        "executable": false,
+        "blocked_index": 2
+      },
+      {
+        "id": "notice_allows_close",
+        "trace": [
+          "O",
+          "P",
+          "N",
+          "C"
+        ],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "c10": [
+      {
+        "id": "quality_check_still_required",
+        "trace": [
+          "A",
+          "D"
+        ],
+        "executable": false,
+        "blocked_index": 1
+      },
+      {
+        "id": "quality_check_allows_delivery",
+        "trace": [
+          "A",
+          "Q",
+          "D"
+        ],
+        "executable": true,
+        "accepting": true
+      }
+    ]
+  },
+  "repair_enabled": true,
+  "provider": "deepseek-flash",
+  "no_gold_in_feedback": true,
+  "limitations": "checks authored after observing baseline outcomes; not an independent held-out test"
+}

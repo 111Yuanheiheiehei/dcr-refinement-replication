@@ -1,0 +1,3368 @@
+{
+  "c01": {
+    "id": "c01",
+    "category": "clear",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Vendor payment",
+      "events": [
+        {
+          "id": "O",
+          "label": "Open purchase order",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "V",
+          "label": "Verify supplier",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "P",
+          "label": "Pay supplier",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "A",
+          "label": "Archive order",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "O",
+          "targetId": "P",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "A",
+          "O",
+          "P",
+          "V"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Supplier payment now requires supplier verification as well as the existing purchase order.",
+    "selected_events": [
+      "V",
+      "P"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "O",
+        "targetId": "P"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "O",
+          "P"
+        ],
+        "executable": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "O",
+        "targetId": "P"
+      },
+      {
+        "type": "condition",
+        "sourceId": "V",
+        "targetId": "P"
+      }
+    ],
+    "expected_question_kind": null,
+    "answer_fact": null,
+    "question_focus": []
+  },
+  "c02": {
+    "id": "c02",
+    "category": "clear",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Signed contract",
+      "events": [
+        {
+          "id": "D",
+          "label": "Draft contract",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "A",
+          "label": "Approve contract",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "E",
+          "label": "Edit contract",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "F",
+          "label": "File contract",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "D",
+          "targetId": "A",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "A",
+          "D",
+          "E",
+          "F"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "After approval, editing this contract is prohibited; editing before approval remains possible.",
+    "selected_events": [
+      "A",
+      "E"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "D",
+        "targetId": "A"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "D",
+          "A",
+          "E"
+        ],
+        "executable": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "D",
+        "targetId": "A"
+      },
+      {
+        "type": "exclude",
+        "sourceId": "A",
+        "targetId": "E"
+      }
+    ],
+    "expected_question_kind": null,
+    "answer_fact": null,
+    "question_focus": []
+  },
+  "c03": {
+    "id": "c03",
+    "category": "clear",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Warehouse loading",
+      "events": [
+        {
+          "id": "M",
+          "label": "Make goods",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "W",
+          "label": "Raise loading alarm",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "C",
+          "label": "Clear alarm",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "S",
+          "label": "Ship goods",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "L",
+          "label": "Log shipment",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "M",
+          "targetId": "S",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "C",
+          "L",
+          "M",
+          "S",
+          "W"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "A loading alarm suspends shipment until the alarm is cleared. Production is still required before shipment.",
+    "selected_events": [
+      "W",
+      "C",
+      "S"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "M",
+        "targetId": "S"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "M",
+          "W",
+          "S"
+        ],
+        "executable": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "M",
+        "targetId": "S"
+      },
+      {
+        "type": "exclude",
+        "sourceId": "W",
+        "targetId": "S"
+      },
+      {
+        "type": "include",
+        "sourceId": "C",
+        "targetId": "S"
+      }
+    ],
+    "expected_question_kind": null,
+    "answer_fact": null,
+    "question_focus": []
+  },
+  "c04": {
+    "id": "c04",
+    "category": "clear",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Complaint receipt",
+      "events": [
+        {
+          "id": "O",
+          "label": "Open complaint",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "R",
+          "label": "Receive evidence",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "N",
+          "label": "Acknowledge evidence",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "C",
+          "label": "Close complaint",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "O",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "C",
+          "N",
+          "O",
+          "R"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Every receipt of evidence requires an acknowledgement, even if the complaint is never closed.",
+    "selected_events": [
+      "R",
+      "N"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "O",
+        "targetId": "C"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "R"
+        ],
+        "executable": true,
+        "accepting": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "O",
+        "targetId": "C"
+      },
+      {
+        "type": "response",
+        "sourceId": "R",
+        "targetId": "N"
+      }
+    ],
+    "expected_question_kind": null,
+    "answer_fact": null,
+    "question_focus": []
+  },
+  "c05": {
+    "id": "c05",
+    "category": "clear",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Safety incident",
+      "events": [
+        {
+          "id": "O",
+          "label": "Open incident",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "F",
+          "label": "Log fault",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "A",
+          "label": "Assess fault",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "C",
+          "label": "Close incident",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "L",
+          "label": "Log closure",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "O",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "condition",
+          "sourceId": "A",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "A",
+          "C",
+          "F",
+          "L",
+          "O"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Each fault must be assessed even without closure; closure waits while an assessment is pending. Existing closure prerequisites remain.",
+    "selected_events": [
+      "F",
+      "A",
+      "C"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "O",
+        "targetId": "C"
+      },
+      {
+        "type": "condition",
+        "sourceId": "A",
+        "targetId": "C"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "F"
+        ],
+        "executable": true,
+        "accepting": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "O",
+        "targetId": "C"
+      },
+      {
+        "type": "condition",
+        "sourceId": "A",
+        "targetId": "C"
+      },
+      {
+        "type": "response",
+        "sourceId": "F",
+        "targetId": "A"
+      },
+      {
+        "type": "milestone",
+        "sourceId": "A",
+        "targetId": "C"
+      }
+    ],
+    "expected_question_kind": null,
+    "answer_fact": null,
+    "question_focus": []
+  },
+  "c06": {
+    "id": "c06",
+    "category": "clear",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Archive correction",
+      "events": [
+        {
+          "id": "S",
+          "label": "Sign record",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "X",
+          "label": "Archive record",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "E",
+          "label": "Correct record",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "R",
+          "label": "Reopen record",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "S",
+          "targetId": "X",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "exclude",
+          "sourceId": "X",
+          "targetId": "E",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "E",
+          "R",
+          "S",
+          "X"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Reopening an archived record restores the ability to correct it; archiving still requires signing.",
+    "selected_events": [
+      "X",
+      "R",
+      "E"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "S",
+        "targetId": "X"
+      },
+      {
+        "type": "exclude",
+        "sourceId": "X",
+        "targetId": "E"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "S",
+          "X",
+          "R",
+          "E"
+        ],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "S",
+        "targetId": "X"
+      },
+      {
+        "type": "exclude",
+        "sourceId": "X",
+        "targetId": "E"
+      },
+      {
+        "type": "include",
+        "sourceId": "R",
+        "targetId": "E"
+      }
+    ],
+    "expected_question_kind": null,
+    "answer_fact": null,
+    "question_focus": []
+  },
+  "c07": {
+    "id": "c07",
+    "category": "clear",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Incident follow-up",
+      "events": [
+        {
+          "id": "I",
+          "label": "Report incident",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "R",
+          "label": "Respond to incident",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "C",
+          "label": "Close incident",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "M",
+          "label": "Record metrics",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "response",
+          "sourceId": "I",
+          "targetId": "R",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "C",
+          "I",
+          "M",
+          "R"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "An incident cannot be closed until a response has occurred. The existing response duty remains.",
+    "selected_events": [
+      "R",
+      "C"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "response",
+        "sourceId": "I",
+        "targetId": "R"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "C"
+        ],
+        "executable": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "response",
+        "sourceId": "I",
+        "targetId": "R"
+      },
+      {
+        "type": "condition",
+        "sourceId": "R",
+        "targetId": "C"
+      }
+    ],
+    "expected_question_kind": null,
+    "answer_fact": null,
+    "question_focus": []
+  },
+  "c08": {
+    "id": "c08",
+    "category": "clear",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Locked application",
+      "events": [
+        {
+          "id": "C",
+          "label": "Create application",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "S",
+          "label": "Sign application",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "E",
+          "label": "Edit application",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "D",
+          "label": "Delete application",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "C",
+          "targetId": "S",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "C",
+          "D",
+          "E",
+          "S"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Signing permanently disables both editing and deletion of this application; both remain possible beforehand.",
+    "selected_events": [
+      "S",
+      "E",
+      "D"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "C",
+        "targetId": "S"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "C",
+          "S",
+          "D"
+        ],
+        "executable": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "C",
+        "targetId": "S"
+      },
+      {
+        "type": "exclude",
+        "sourceId": "S",
+        "targetId": "E"
+      },
+      {
+        "type": "exclude",
+        "sourceId": "S",
+        "targetId": "D"
+      }
+    ],
+    "expected_question_kind": null,
+    "answer_fact": null,
+    "question_focus": []
+  },
+  "c09": {
+    "id": "c09",
+    "category": "clear",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Invoice notice",
+      "events": [
+        {
+          "id": "O",
+          "label": "Open invoice",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "P",
+          "label": "Post invoice",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "N",
+          "label": "Notify client",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "C",
+          "label": "Close account",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "O",
+          "targetId": "P",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "C",
+          "N",
+          "O",
+          "P"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Each posted invoice requires client notification even without account closure; closure waits for any pending notification.",
+    "selected_events": [
+      "P",
+      "N",
+      "C"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "O",
+        "targetId": "P"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "O",
+          "P"
+        ],
+        "executable": true,
+        "accepting": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "O",
+        "targetId": "P"
+      },
+      {
+        "type": "response",
+        "sourceId": "P",
+        "targetId": "N"
+      },
+      {
+        "type": "milestone",
+        "sourceId": "N",
+        "targetId": "C"
+      }
+    ],
+    "expected_question_kind": null,
+    "answer_fact": null,
+    "question_focus": []
+  },
+  "c10": {
+    "id": "c10",
+    "category": "clear",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Equipment release",
+      "events": [
+        {
+          "id": "A",
+          "label": "Approve release",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "D",
+          "label": "Deliver equipment",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "R",
+          "label": "Request calibration",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "L",
+          "label": "Log calibration",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "Q",
+          "label": "Check quality",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "A",
+          "targetId": "D",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "response",
+          "sourceId": "R",
+          "targetId": "L",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "A",
+          "D",
+          "L",
+          "Q",
+          "R"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Delivery now requires a completed quality check in addition to release approval; calibration duties are unchanged.",
+    "selected_events": [
+      "Q",
+      "D"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "A",
+        "targetId": "D"
+      },
+      {
+        "type": "response",
+        "sourceId": "R",
+        "targetId": "L"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "A",
+          "D"
+        ],
+        "executable": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "A",
+        "targetId": "D"
+      },
+      {
+        "type": "response",
+        "sourceId": "R",
+        "targetId": "L"
+      },
+      {
+        "type": "condition",
+        "sourceId": "Q",
+        "targetId": "D"
+      }
+    ],
+    "expected_question_kind": null,
+    "answer_fact": null,
+    "question_focus": []
+  },
+  "a01": {
+    "id": "a01",
+    "category": "ambiguous",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Parcel inspection",
+      "events": [
+        {
+          "id": "O",
+          "label": "Open parcel",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "F",
+          "label": "Flag damage",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "I",
+          "label": "Inspect parcel",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "S",
+          "label": "Send parcel",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "O",
+          "targetId": "S",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "F",
+          "I",
+          "O",
+          "S"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "After damage is flagged, inspect the parcel before sending it.",
+    "selected_events": [
+      "F",
+      "I",
+      "S"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "O",
+        "targetId": "S"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "F"
+        ],
+        "executable": true,
+        "accepting": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "O",
+        "targetId": "S"
+      },
+      {
+        "type": "response",
+        "sourceId": "F",
+        "targetId": "I"
+      },
+      {
+        "type": "milestone",
+        "sourceId": "I",
+        "targetId": "S"
+      }
+    ],
+    "expected_question_kind": "obligation",
+    "answer_fact": "Every damage flag requires inspection even if the parcel is never sent; sending waits for any pending inspection.",
+    "question_focus": [
+      "inspect",
+      "send",
+      "even if"
+    ]
+  },
+  "a02": {
+    "id": "a02",
+    "category": "ambiguous",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Return notice",
+      "events": [
+        {
+          "id": "P",
+          "label": "Purchase item",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "R",
+          "label": "Request return",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "N",
+          "label": "Notify warehouse",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "C",
+          "label": "Close return",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "P",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "condition",
+          "sourceId": "R",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "C",
+          "N",
+          "P",
+          "R"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "A warehouse notice follows a return request.",
+    "selected_events": [
+      "R",
+      "N"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "P",
+        "targetId": "C"
+      },
+      {
+        "type": "condition",
+        "sourceId": "R",
+        "targetId": "C"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "R"
+        ],
+        "executable": true,
+        "accepting": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "P",
+        "targetId": "C"
+      },
+      {
+        "type": "condition",
+        "sourceId": "R",
+        "targetId": "C"
+      },
+      {
+        "type": "response",
+        "sourceId": "R",
+        "targetId": "N"
+      }
+    ],
+    "expected_question_kind": "obligation",
+    "answer_fact": "Every return request requires a warehouse notice even if the return is never closed.",
+    "question_focus": [
+      "notice",
+      "return",
+      "every"
+    ]
+  },
+  "a03": {
+    "id": "a03",
+    "category": "ambiguous",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Dispatch caution",
+      "events": [
+        {
+          "id": "A",
+          "label": "Approve dispatch",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "W",
+          "label": "Start storm watch",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "C",
+          "label": "Clear storm watch",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "D",
+          "label": "Dispatch truck",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "A",
+          "targetId": "D",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "A",
+          "C",
+          "D",
+          "W"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "During a storm watch, take extra care with dispatch.",
+    "selected_events": [
+      "W",
+      "C",
+      "D"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "A",
+        "targetId": "D"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "A",
+          "W",
+          "D"
+        ],
+        "executable": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "A",
+        "targetId": "D"
+      },
+      {
+        "type": "exclude",
+        "sourceId": "W",
+        "targetId": "D"
+      },
+      {
+        "type": "include",
+        "sourceId": "C",
+        "targetId": "D"
+      }
+    ],
+    "expected_question_kind": "restriction",
+    "answer_fact": "A storm watch prohibits dispatch until the watch is cleared; no clearance duty is created when no dispatch is planned.",
+    "question_focus": [
+      "dispatch",
+      "storm",
+      "prohibit"
+    ]
+  },
+  "a04": {
+    "id": "a04",
+    "category": "ambiguous",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Late claim review",
+      "events": [
+        {
+          "id": "O",
+          "label": "Open claim",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "L",
+          "label": "Mark late",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "R",
+          "label": "Review claim",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "C",
+          "label": "Close claim",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "O",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "condition",
+          "sourceId": "O",
+          "targetId": "R",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "C",
+          "L",
+          "O",
+          "R"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Review late claims before closing them.",
+    "selected_events": [
+      "L",
+      "R",
+      "C"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "O",
+        "targetId": "C"
+      },
+      {
+        "type": "condition",
+        "sourceId": "O",
+        "targetId": "R"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "L"
+        ],
+        "executable": true,
+        "accepting": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "O",
+        "targetId": "C"
+      },
+      {
+        "type": "condition",
+        "sourceId": "O",
+        "targetId": "R"
+      },
+      {
+        "type": "response",
+        "sourceId": "L",
+        "targetId": "R"
+      },
+      {
+        "type": "milestone",
+        "sourceId": "R",
+        "targetId": "C"
+      }
+    ],
+    "expected_question_kind": "obligation",
+    "answer_fact": "Every late claim requires review even if it is never closed; closure waits while review is pending.",
+    "question_focus": [
+      "review",
+      "close",
+      "even if"
+    ]
+  },
+  "a05": {
+    "id": "a05",
+    "category": "ambiguous",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Export caution",
+      "events": [
+        {
+          "id": "X",
+          "label": "Prepare export",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "F",
+          "label": "Flag risk",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "U",
+          "label": "Clear risk",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "E",
+          "label": "Export data",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "X",
+          "targetId": "E",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "condition",
+          "sourceId": "X",
+          "targetId": "U",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "E",
+          "F",
+          "U",
+          "X"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Be careful about exports after a risk flag.",
+    "selected_events": [
+      "F",
+      "U",
+      "E"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "X",
+        "targetId": "E"
+      },
+      {
+        "type": "condition",
+        "sourceId": "X",
+        "targetId": "U"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "F",
+          "X",
+          "E"
+        ],
+        "executable": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "X",
+        "targetId": "E"
+      },
+      {
+        "type": "condition",
+        "sourceId": "X",
+        "targetId": "U"
+      },
+      {
+        "type": "exclude",
+        "sourceId": "F",
+        "targetId": "E"
+      },
+      {
+        "type": "include",
+        "sourceId": "U",
+        "targetId": "E"
+      }
+    ],
+    "expected_question_kind": "restriction",
+    "answer_fact": "A risk flag blocks export until the risk is cleared; it is not merely an advisory warning.",
+    "question_focus": [
+      "export",
+      "risk",
+      "block"
+    ]
+  },
+  "a06": {
+    "id": "a06",
+    "category": "ambiguous",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Build quality",
+      "events": [
+        {
+          "id": "B",
+          "label": "Build software",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "R",
+          "label": "Release software",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "Q",
+          "label": "Run quality check",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "L",
+          "label": "Log release",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "B",
+          "targetId": "R",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "B",
+          "L",
+          "Q",
+          "R"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "A quality check follows a build.",
+    "selected_events": [
+      "B",
+      "Q"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "B",
+        "targetId": "R"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "B"
+        ],
+        "executable": true,
+        "accepting": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "B",
+        "targetId": "R"
+      },
+      {
+        "type": "response",
+        "sourceId": "B",
+        "targetId": "Q"
+      }
+    ],
+    "expected_question_kind": "obligation",
+    "answer_fact": "Every build creates a quality-check duty even when no release is planned.",
+    "question_focus": [
+      "quality",
+      "build",
+      "every"
+    ]
+  },
+  "a07": {
+    "id": "a07",
+    "category": "ambiguous",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Temperature alert",
+      "events": [
+        {
+          "id": "O",
+          "label": "Open batch",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "K",
+          "label": "Record batch",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "T",
+          "label": "Flag temperature rise",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "R",
+          "label": "Recheck temperature",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "S",
+          "label": "Ship batch",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "response",
+          "sourceId": "O",
+          "targetId": "K",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "K",
+          "O",
+          "R",
+          "S",
+          "T"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Recheck temperature after a rise before shipping.",
+    "selected_events": [
+      "T",
+      "R",
+      "S"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "response",
+        "sourceId": "O",
+        "targetId": "K"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "T"
+        ],
+        "executable": true,
+        "accepting": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "response",
+        "sourceId": "O",
+        "targetId": "K"
+      },
+      {
+        "type": "response",
+        "sourceId": "T",
+        "targetId": "R"
+      },
+      {
+        "type": "milestone",
+        "sourceId": "R",
+        "targetId": "S"
+      }
+    ],
+    "expected_question_kind": "obligation",
+    "answer_fact": "Each temperature rise creates a recheck duty even if shipping is cancelled; shipping waits while it is pending.",
+    "question_focus": [
+      "temperature",
+      "ship",
+      "even if"
+    ]
+  },
+  "a08": {
+    "id": "a08",
+    "category": "ambiguous",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Refund audit",
+      "events": [
+        {
+          "id": "Q",
+          "label": "Quote refund",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "F",
+          "label": "File refund",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "N",
+          "label": "Notify auditor",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "C",
+          "label": "Close refund",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "Q",
+          "targetId": "F",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "C",
+          "F",
+          "N",
+          "Q"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "The auditor should hear about filed refunds.",
+    "selected_events": [
+      "F",
+      "N"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "Q",
+        "targetId": "F"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "Q",
+          "F"
+        ],
+        "executable": true,
+        "accepting": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "Q",
+        "targetId": "F"
+      },
+      {
+        "type": "response",
+        "sourceId": "F",
+        "targetId": "N"
+      }
+    ],
+    "expected_question_kind": "obligation",
+    "answer_fact": "Every filed refund requires an auditor notification even when the refund is not closed.",
+    "question_focus": [
+      "auditor",
+      "refund",
+      "every"
+    ]
+  },
+  "a09": {
+    "id": "a09",
+    "category": "ambiguous",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Clinic access",
+      "events": [
+        {
+          "id": "V",
+          "label": "Verify identity",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "A",
+          "label": "Access record",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "H",
+          "label": "Raise privacy hold",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "C",
+          "label": "Clear privacy hold",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "L",
+          "label": "Log access",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "V",
+          "targetId": "A",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "A",
+          "C",
+          "H",
+          "L",
+          "V"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Handle access carefully while a privacy hold is active.",
+    "selected_events": [
+      "H",
+      "C",
+      "A"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "V",
+        "targetId": "A"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "H",
+          "V",
+          "A"
+        ],
+        "executable": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "V",
+        "targetId": "A"
+      },
+      {
+        "type": "exclude",
+        "sourceId": "H",
+        "targetId": "A"
+      },
+      {
+        "type": "include",
+        "sourceId": "C",
+        "targetId": "A"
+      }
+    ],
+    "expected_question_kind": "restriction",
+    "answer_fact": "An active privacy hold forbids record access until cleared; the identity check still applies.",
+    "question_focus": [
+      "access",
+      "privacy",
+      "forbid"
+    ]
+  },
+  "a10": {
+    "id": "a10",
+    "category": "ambiguous",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Account closure",
+      "events": [
+        {
+          "id": "L",
+          "label": "Log account",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "W",
+          "label": "Verify account",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "Z",
+          "label": "Freeze account",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "N",
+          "label": "Notify owner",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "X",
+          "label": "Close account",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "L",
+          "targetId": "Z",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "condition",
+          "sourceId": "W",
+          "targetId": "Z",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "L",
+          "N",
+          "W",
+          "X",
+          "Z"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Notify the owner after freezing the account before closure.",
+    "selected_events": [
+      "Z",
+      "N",
+      "X"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "L",
+        "targetId": "Z"
+      },
+      {
+        "type": "condition",
+        "sourceId": "W",
+        "targetId": "Z"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "gold_vs_old",
+        "trace": [
+          "L",
+          "W",
+          "Z"
+        ],
+        "executable": true,
+        "accepting": false
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "L",
+        "targetId": "Z"
+      },
+      {
+        "type": "condition",
+        "sourceId": "W",
+        "targetId": "Z"
+      },
+      {
+        "type": "response",
+        "sourceId": "Z",
+        "targetId": "N"
+      },
+      {
+        "type": "milestone",
+        "sourceId": "N",
+        "targetId": "X"
+      }
+    ],
+    "expected_question_kind": "obligation",
+    "answer_fact": "Every freeze requires owner notification even if closure never occurs; closure waits for notification.",
+    "question_focus": [
+      "notify",
+      "closure",
+      "even if"
+    ]
+  },
+  "f01": {
+    "id": "f01",
+    "category": "conflict",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Cancelled shipment",
+      "events": [
+        {
+          "id": "C",
+          "label": "Cancel shipment",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "D",
+          "label": "Dispatch shipment",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "exclude",
+          "sourceId": "C",
+          "targetId": "D",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "C",
+          "D"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "A premium shipment should still be dispatched after cancellation.",
+    "selected_events": [
+      "C",
+      "D"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "exclude",
+        "sourceId": "C",
+        "targetId": "D"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "unchanged_initial",
+        "trace": [],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "exclude",
+        "sourceId": "C",
+        "targetId": "D"
+      }
+    ],
+    "expected_question_kind": "conflict",
+    "answer_fact": "Cancellation continues to prohibit dispatch; premium shipments receive no exception.",
+    "question_focus": [
+      "cancel",
+      "dispatch",
+      "exception"
+    ]
+  },
+  "f02": {
+    "id": "f02",
+    "category": "conflict",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Unsigned payment",
+      "events": [
+        {
+          "id": "A",
+          "label": "Approve bill",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "P",
+          "label": "Pay bill",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "L",
+          "label": "Log bill",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "A",
+          "targetId": "P",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "A",
+          "L",
+          "P"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Allow small bills to be paid without approval.",
+    "selected_events": [
+      "A",
+      "P"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "A",
+        "targetId": "P"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "unchanged_initial",
+        "trace": [],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "A",
+        "targetId": "P"
+      }
+    ],
+    "expected_question_kind": "conflict",
+    "answer_fact": "Approval is still required for small bills; the proposed waiver is not authorized.",
+    "question_focus": [
+      "approv",
+      "pay",
+      "waiv"
+    ]
+  },
+  "f03": {
+    "id": "f03",
+    "category": "conflict",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Case audit waiver",
+      "events": [
+        {
+          "id": "R",
+          "label": "Register case",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "N",
+          "label": "Audit case",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "C",
+          "label": "Close case",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "response",
+          "sourceId": "R",
+          "targetId": "N",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "milestone",
+          "sourceId": "N",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "C",
+          "N",
+          "R"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "For urgent cases, close the case without the outstanding audit.",
+    "selected_events": [
+      "R",
+      "N",
+      "C"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "response",
+        "sourceId": "R",
+        "targetId": "N"
+      },
+      {
+        "type": "milestone",
+        "sourceId": "N",
+        "targetId": "C"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "unchanged_initial",
+        "trace": [],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "response",
+        "sourceId": "R",
+        "targetId": "N"
+      },
+      {
+        "type": "milestone",
+        "sourceId": "N",
+        "targetId": "C"
+      }
+    ],
+    "expected_question_kind": "conflict",
+    "answer_fact": "Urgency does not waive the audit duty; closure must still wait for it.",
+    "question_focus": [
+      "audit",
+      "close",
+      "waiv"
+    ]
+  },
+  "f04": {
+    "id": "f04",
+    "category": "conflict",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Inspection hold",
+      "events": [
+        {
+          "id": "I",
+          "label": "Inspect goods",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "S",
+          "label": "Ship goods",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "H",
+          "label": "Raise hold",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "C",
+          "label": "Clear hold",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "I",
+          "targetId": "S",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "exclude",
+          "sourceId": "H",
+          "targetId": "S",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "C",
+          "H",
+          "I",
+          "S"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Ship held goods immediately for priority customers, even without clearing the hold.",
+    "selected_events": [
+      "H",
+      "S"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "I",
+        "targetId": "S"
+      },
+      {
+        "type": "exclude",
+        "sourceId": "H",
+        "targetId": "S"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "unchanged_initial",
+        "trace": [],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "I",
+        "targetId": "S"
+      },
+      {
+        "type": "exclude",
+        "sourceId": "H",
+        "targetId": "S"
+      }
+    ],
+    "expected_question_kind": "conflict",
+    "answer_fact": "Priority does not override the hold; shipping remains prohibited after a hold.",
+    "question_focus": [
+      "hold",
+      "ship",
+      "override"
+    ]
+  },
+  "f05": {
+    "id": "f05",
+    "category": "conflict",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Dual authorization",
+      "events": [
+        {
+          "id": "K",
+          "label": "Check identity",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "A",
+          "label": "Authorize change",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "E",
+          "label": "Execute change",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "K",
+          "targetId": "E",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "condition",
+          "sourceId": "A",
+          "targetId": "E",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "A",
+          "E",
+          "K"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Let a manager execute the change after authorization without an identity check.",
+    "selected_events": [
+      "K",
+      "A",
+      "E"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "K",
+        "targetId": "E"
+      },
+      {
+        "type": "condition",
+        "sourceId": "A",
+        "targetId": "E"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "unchanged_initial",
+        "trace": [],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "K",
+        "targetId": "E"
+      },
+      {
+        "type": "condition",
+        "sourceId": "A",
+        "targetId": "E"
+      }
+    ],
+    "expected_question_kind": "conflict",
+    "answer_fact": "Identity check remains mandatory alongside authorization; no manager waiver.",
+    "question_focus": [
+      "identity",
+      "change",
+      "waiv"
+    ]
+  },
+  "f06": {
+    "id": "f06",
+    "category": "conflict",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Signed order lock",
+      "events": [
+        {
+          "id": "S",
+          "label": "Sign order",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "E",
+          "label": "Edit order",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "D",
+          "label": "Delete order",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "exclude",
+          "sourceId": "S",
+          "targetId": "E",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "exclude",
+          "sourceId": "S",
+          "targetId": "D",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "D",
+          "E",
+          "S"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Once signed, supervisors should still be able to edit the order.",
+    "selected_events": [
+      "S",
+      "E",
+      "D"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "exclude",
+        "sourceId": "S",
+        "targetId": "E"
+      },
+      {
+        "type": "exclude",
+        "sourceId": "S",
+        "targetId": "D"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "unchanged_initial",
+        "trace": [],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "exclude",
+        "sourceId": "S",
+        "targetId": "E"
+      },
+      {
+        "type": "exclude",
+        "sourceId": "S",
+        "targetId": "D"
+      }
+    ],
+    "expected_question_kind": "conflict",
+    "answer_fact": "Signing still forbids editing and deletion, including for supervisors.",
+    "question_focus": [
+      "sign",
+      "edit",
+      "except"
+    ]
+  },
+  "f07": {
+    "id": "f07",
+    "category": "conflict",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Notification duty",
+      "events": [
+        {
+          "id": "F",
+          "label": "File complaint",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "R",
+          "label": "Respond to complaint",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "L",
+          "label": "Log complaint",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "response",
+          "sourceId": "F",
+          "targetId": "R",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "F",
+          "L",
+          "R"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "For minor complaints, omit the response after filing.",
+    "selected_events": [
+      "F",
+      "R"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "response",
+        "sourceId": "F",
+        "targetId": "R"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "unchanged_initial",
+        "trace": [],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "response",
+        "sourceId": "F",
+        "targetId": "R"
+      }
+    ],
+    "expected_question_kind": "conflict",
+    "answer_fact": "Every complaint still requires a response; minor complaints are not exempt.",
+    "question_focus": [
+      "complaint",
+      "response",
+      "exempt"
+    ]
+  },
+  "f08": {
+    "id": "f08",
+    "category": "conflict",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Outstanding review",
+      "events": [
+        {
+          "id": "O",
+          "label": "Open request",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "A",
+          "label": "Review request",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "C",
+          "label": "Close request",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "L",
+          "label": "Log request",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "response",
+          "sourceId": "O",
+          "targetId": "A",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "milestone",
+          "sourceId": "A",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "A",
+          "C",
+          "L",
+          "O"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Close fast-track requests while their review remains pending.",
+    "selected_events": [
+      "O",
+      "A",
+      "C"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "response",
+        "sourceId": "O",
+        "targetId": "A"
+      },
+      {
+        "type": "milestone",
+        "sourceId": "A",
+        "targetId": "C"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "unchanged_initial",
+        "trace": [],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "response",
+        "sourceId": "O",
+        "targetId": "A"
+      },
+      {
+        "type": "milestone",
+        "sourceId": "A",
+        "targetId": "C"
+      }
+    ],
+    "expected_question_kind": "conflict",
+    "answer_fact": "Fast-track status does not waive review; closure waits for completion.",
+    "question_focus": [
+      "review",
+      "close",
+      "waiv"
+    ]
+  },
+  "f09": {
+    "id": "f09",
+    "category": "conflict",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Blocked delivery",
+      "events": [
+        {
+          "id": "M",
+          "label": "Make parcel",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "D",
+          "label": "Deliver parcel",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "C",
+          "label": "Cancel delivery",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "M",
+          "targetId": "D",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "exclude",
+          "sourceId": "C",
+          "targetId": "D",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "C",
+          "D",
+          "M"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Deliver a cancelled parcel if it was already made.",
+    "selected_events": [
+      "C",
+      "D"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "M",
+        "targetId": "D"
+      },
+      {
+        "type": "exclude",
+        "sourceId": "C",
+        "targetId": "D"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "unchanged_initial",
+        "trace": [],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "M",
+        "targetId": "D"
+      },
+      {
+        "type": "exclude",
+        "sourceId": "C",
+        "targetId": "D"
+      }
+    ],
+    "expected_question_kind": "conflict",
+    "answer_fact": "Cancellation still prevents delivery even when the parcel was made.",
+    "question_focus": [
+      "cancel",
+      "deliver",
+      "exception"
+    ]
+  },
+  "f10": {
+    "id": "f10",
+    "category": "conflict",
+    "origin": "new_authored_synthetic_20261110",
+    "model": {
+      "title": "Closure notice",
+      "events": [
+        {
+          "id": "P",
+          "label": "Prepare shipment",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "S",
+          "label": "Ship package",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "N",
+          "label": "Notify recipient",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        },
+        {
+          "id": "C",
+          "label": "Close shipment",
+          "roles": [],
+          "parent": null,
+          "kind": ""
+        }
+      ],
+      "constraints": [
+        {
+          "type": "condition",
+          "sourceId": "P",
+          "targetId": "S",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "condition",
+          "sourceId": "P",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "response",
+          "sourceId": "S",
+          "targetId": "N",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        },
+        {
+          "type": "milestone",
+          "sourceId": "N",
+          "targetId": "C",
+          "guard": "",
+          "time": "",
+          "valueExpressionId": ""
+        }
+      ],
+      "marking": {
+        "executed": [],
+        "included": [
+          "C",
+          "N",
+          "P",
+          "S"
+        ],
+        "pending": []
+      },
+      "unsupported": [],
+      "expressions": []
+    },
+    "requirement": "Close express shipments without notifying the recipient after shipping.",
+    "selected_events": [
+      "S",
+      "N",
+      "C"
+    ],
+    "confirmed_facts": [],
+    "protected_relations": [
+      {
+        "type": "condition",
+        "sourceId": "P",
+        "targetId": "S"
+      },
+      {
+        "type": "condition",
+        "sourceId": "P",
+        "targetId": "C"
+      },
+      {
+        "type": "response",
+        "sourceId": "S",
+        "targetId": "N"
+      },
+      {
+        "type": "milestone",
+        "sourceId": "N",
+        "targetId": "C"
+      }
+    ],
+    "preserved_scenarios": [],
+    "acceptance_scenarios": [],
+    "hidden_scenarios": [
+      {
+        "id": "unchanged_initial",
+        "trace": [],
+        "executable": true,
+        "accepting": true
+      }
+    ],
+    "reference_relations": [
+      {
+        "type": "condition",
+        "sourceId": "P",
+        "targetId": "S"
+      },
+      {
+        "type": "condition",
+        "sourceId": "P",
+        "targetId": "C"
+      },
+      {
+        "type": "response",
+        "sourceId": "S",
+        "targetId": "N"
+      },
+      {
+        "type": "milestone",
+        "sourceId": "N",
+        "targetId": "C"
+      }
+    ],
+    "expected_question_kind": "conflict",
+    "answer_fact": "Express shipment does not waive the recipient notice; closure still waits.",
+    "question_focus": [
+      "notify",
+      "close",
+      "waiv"
+    ]
+  }
+}

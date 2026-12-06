@@ -1,0 +1,19 @@
+Return a compact decision_record in addition to the required intent JSON.
+This is an inspectable evidence table, NOT private chain-of-thought.
+Use this exact structure:
+"decision_record": {
+  "evidence_quotes": ["literal substring of requirement or confirmed fact"],
+  "option_assessments": [
+    {"name": "exact checked option name", "judgment": "supported|possible|excluded",
+     "evidence_quote": "literal substring or empty string"}
+  ],
+  "question_targets": ["exact checked option names"]
+}
+Assess EVERY option in behavioral_options.options exactly once. "supported"
+means wording or confirmed facts select it, "excluded" means they contradict
+it, and "possible" means unresolved. Do not call tool-validity proof of intent.
+When asking, question_targets must name at least two checked options whose
+behavioral_options.pairwise_contrasts status is "different". A conflict with a
+protected rule may have no such viable pair; use an empty target list then.
+When intent is clear, use an empty question_targets list. Keep this record
+brief, grounded, and separate from the user-facing question.

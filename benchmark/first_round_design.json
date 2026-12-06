@@ -1,0 +1,13 @@
+{
+  "scope": "paired development probe: 16 source local projections plus 14 authored synthetic cases; not independent real-world evidence",
+  "methods": [
+    "single",
+    "three_role"
+  ],
+  "repetitions": 2,
+  "model": "deepseek-flash",
+  "answer_policy": "no answers; needs_user counts as not submitted",
+  "first_turn": "reference relations and hidden/reference-derived scenarios withheld",
+  "local_derivative_count": 16,
+  "authored_count": 14
+}

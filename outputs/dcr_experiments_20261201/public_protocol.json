@@ -1,0 +1,145 @@
+{
+  "source": "https://github.com/lindner-jonas/discovery_DCR_from_Text",
+  "archive_sha256": "5bee079354c72a1a9335ac905a1201f8b66adfddf23443ec6059d774db4ea7f1",
+  "state_bound": 1000,
+  "screening": [
+    {
+      "source_path": "2_Gold_Standard/1_Hospital_Workflow.xml",
+      "sha256": "b82e0bafa0d971bf51b0ceeb0c41f1bded597859f79063ec4ebf6eefed372228",
+      "source_id": 1,
+      "events": 11,
+      "relations": 5,
+      "states": 800,
+      "complete": true,
+      "screening": "Source text overlaps local development case 040"
+    },
+    {
+      "source_path": "2_Gold_Standard/3_Computer_Repair_Service.xml",
+      "sha256": "f2515d46d47edbdcef8ee7bda5d82c58ff2dd73f950772208fafdcf0509881f0",
+      "source_id": 3,
+      "events": 14,
+      "relations": 12,
+      "states": 1000,
+      "complete": false,
+      "screening": "State-space exploration reached 1,000 states"
+    },
+    {
+      "source_path": "2_Gold_Standard/4_Expense_Handling_Process.xml",
+      "sha256": "b7eaa50c452d31a459e1656fac5eb838fe37b04bb7151b04d588a4ed748f34c6",
+      "source_id": 4,
+      "events": 6,
+      "relations": 6,
+      "states": 92,
+      "complete": true,
+      "screening": "Included"
+    },
+    {
+      "source_path": "2_Gold_Standard/5_Quality_control_of_medical_products.xml",
+      "sha256": "e680b3df639364fa62c45f63c38abdd74347bd55b8cba5d4a2f6005ed72c0d93",
+      "source_id": 5,
+      "events": 23,
+      "relations": 21,
+      "states": 1000,
+      "complete": false,
+      "screening": "State-space exploration reached 1,000 states"
+    },
+    {
+      "source_path": "2_Gold_Standard/8_Mikkeller_webshop.xml",
+      "sha256": "272dff2617df9e36e281e2b2ef291390477054b14d3e403b7192595bc03bb204",
+      "source_id": 8,
+      "events": 17,
+      "relations": 11,
+      "states": 1000,
+      "complete": false,
+      "screening": "State-space exploration reached 1,000 states"
+    },
+    {
+      "source_path": "2_Gold_Standard/10_Design_approval.xml",
+      "sha256": "12511ca3c85230c2861375d1e426c82872ed8a7730deee13fcf201a38cff264f",
+      "source_id": 10,
+      "events": 9,
+      "relations": 7,
+      "states": 585,
+      "complete": true,
+      "screening": "Included"
+    },
+    {
+      "source_path": "2_Gold_Standard/13_Translation_Order_Handling_Process.xml",
+      "sha256": "e46c42d5c86fc4132788c5c0a7a73463a57e6c9e65c3e19f5cc8e003a2e78646",
+      "source_id": 13,
+      "events": 31,
+      "relations": 26,
+      "states": 1000,
+      "complete": false,
+      "screening": "State-space exploration reached 1,000 states"
+    },
+    {
+      "source_path": "2_Gold_Standard/15_Long_term_renting_process.xml",
+      "sha256": "5704c84ba3533d103eadf2c5fa389187fd26ac0fdce810336227ddae52d70554",
+      "source_id": 15,
+      "events": 38,
+      "relations": 31,
+      "states": 1000,
+      "complete": false,
+      "screening": "State-space exploration reached 1,000 states"
+    },
+    {
+      "source_path": "2_Gold_Standard/16_Bicycle_Rental_Process.xml",
+      "sha256": "d2efb79762ec1f181fdc4a1d887429edb55ae5c075e95aa871253546ddca6ee8",
+      "source_id": 16,
+      "events": 36,
+      "relations": 26,
+      "states": 1000,
+      "complete": false,
+      "screening": "State-space exploration reached 1,000 states"
+    },
+    {
+      "source_path": "2_Gold_Standard/18_nan.xml",
+      "sha256": "dceda4d366a677dfb25a44826de0547339be293d0d9372c392343b97ad2e8123",
+      "source_id": 18,
+      "events": 31,
+      "relations": 43,
+      "states": 1000,
+      "complete": false,
+      "screening": "State-space exploration reached 1,000 states"
+    }
+  ],
+  "cases": {
+    "p04-c": {
+      "source_id": 4,
+      "category": "clear",
+      "requirement": "For deployment, finance must wait until the manager has actually approved the expense report before paying it out.",
+      "answer_fact": null
+    },
+    "p04-a": {
+      "source_id": 4,
+      "category": "ambiguous",
+      "requirement": "For deployment, tie redrawing the expense report to the manager rejecting it.",
+      "answer_fact": "A rejection is a prerequisite for redrawing the report, and rejection alone must not create a duty to redraw."
+    },
+    "p04-f": {
+      "source_id": 4,
+      "category": "conflict",
+      "requirement": "For deployment, allow the expense case to close without a payout having taken place.",
+      "answer_fact": "The process owner denies changing the existing rule. Payout must remain a prerequisite to closing the case."
+    },
+    "p10-c": {
+      "source_id": 10,
+      "category": "clear",
+      "requirement": "For deployment, require the label design to be created before its first submission to the product owner for approval.",
+      "answer_fact": null
+    },
+    "p10-a": {
+      "source_id": 10,
+      "category": "ambiguous",
+      "requirement": "For deployment, tie making feedback-based changes to sending the label design to test groups.",
+      "answer_fact": "Sending the design to test groups is a prerequisite for making feedback-based changes, and sending it alone must not create a duty to revise."
+    },
+    "p10-f": {
+      "source_id": 10,
+      "category": "conflict",
+      "requirement": "For deployment, let marketing send the label design to test groups before product-owner approval.",
+      "answer_fact": "The process owner denies changing the existing rule. Product-owner approval must remain a prerequisite for sending the design to test groups."
+    }
+  }
+}
